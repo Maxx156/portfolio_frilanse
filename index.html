@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Алексей Иванов | Веб-разработчик & Дизайнер</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f2937;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .burger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #1f2937;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59,130,246,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0 4rem;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #eef2ff;
+            color: #3b82f6;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .highlight {
+            color: #3b82f6;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin: 1.5rem 0;
+            max-width: 500px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .hero-image {
+            flex: 0.8;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+            background: #f3f4f6;
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -0.5px;
+        }
+        .section-title span {
+            background: linear-gradient(120deg, #3b82f6, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* About */
+        .about {
+            background-color: #f9fafb;
+            padding: 5rem 0;
+        }
+        .about-grid {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+        .about-img img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+        .about-text {
+            flex: 1.5;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1.5rem 0;
+        }
+        .skill-tag {
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Services Cards */
+        .services {
+            padding: 5rem 0;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            border: 1px solid #f1f5f9;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #e0e7ff;
+        }
+        .service-icon {
+            font-size: 2.8rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Portfolio */
+        .portfolio {
+            background-color: #f9fafb;
+            padding: 5rem 0;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.02);
+        }
+        .portfolio-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-color: #d1d5db;
+        }
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+        .portfolio-info p {
+            color: #6b7280;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            color: #374151;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .testimonial-author img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            padding: 5rem 0;
+        }
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .contact-details {
+            margin: 2rem 0;
+        }
+        .contact-details p {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .social-links a {
+            background: #eef2ff;
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #3b82f6;
+            font-size: 1.4rem;
+            transition: all 0.2s;
+        }
+        .social-links a:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .contact-form {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 28px;
+            border: 1px solid #e2e8f0;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+        .form-group textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .burger {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: white;
+                width: 70%;
+                height: calc(100vh - 70px);
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .hero-grid, .about-grid {
+                flex-direction: column;
+            }
+            .hero-image {
+                order: -1;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo">Alex<span style="color:#3b82f6;">Dev</span></div>
+        <button class="burger" id="burgerBtn" aria-label="меню"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-code"></i> Фрилансер full-stack</span>
+                <h1>Привет, я <span class="highlight">Алексей Иванов</span><br> создаю современные веб-проекты</h1>
+                <p class="hero-desc">Веб-разработчик и UI-дизайнер с 4+ годами опыта. Помогаю бизнесу расти через крутые сайты и приложения.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn">Связаться <i class="fas fa-paper-plane"></i></a>
+                    <a href="#portfolio" class="btn btn-outline">Портфолио</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/500x500/eef2ff/3b82f6?text=👨‍💻+Alex" alt="Алексей разработчик">
+            </div>
+        </div>
+    </section>
+
+    <!-- About + Skills -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title"><span>Обо мне</span></div>
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Фото Алексея">
+                </div>
+                <div class="about-text">
+                    <h3>Кто такой Алексей?</h3>
+                    <p>Я frontend & backend разработчик из Москвы. Создаю быстрые, адаптивные и визуально привлекательные сайты. Люблю решать сложные задачи и превращать идеи в готовые цифровые продукты. Работаю как с малым бизнесом, так и со стартапами.</p>
+                    <div class="skills">
+                        <span class="skill-tag">React / Next.js</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Python / Django</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Figma</span>
+                    </div>
+                    <a href="#contact" class="btn" style="margin-top: 0.5rem;">Начать проект</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title"><span>Мои услуги</span></div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Веб-разработка</h3>
+                    <p>Создание лендингов, интернет-магазинов, корпоративных сайтов на современных технологиях.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>UI/UX дизайн</h3>
+                    <p>Дизайн интерфейсов, прототипирование, адаптивные макеты в Figma с учетом потребностей пользователей.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Адаптивная вёрстка</h3>
+                    <p>Pixel perfect, кроссбраузерная верстка, анимации и интерактив под все устройства.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>SEO продвижение</h3>
+                    <p>Базовая оптимизация, скорость загрузки, структура данных для высокого ранжирования.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-title"><span>Портфолио</span></div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background-image: url('https://placehold.co/600x400/3b82f6/white?text=Fintech+App');"></div>
+                    <div class="portfolio-info">
+                        <h3>Fintech дашборд</h3>
+                        <p>Аналитическая платформа для банка. React + D3.js</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background-image: url('https://placehold.co/600x400/8b5cf6/white?text=Online+Store');"></div>
+                    <div class="portfolio-info">
+                        <h3>Маркетплейс мебели</h3>
+                        <p>Полный цикл: Vue, Node.js, MongoDB, оплата</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background-image: url('https://placehold.co/600x400/10b981/white?text=Travel+Blog');"></div>
+                    <div class="portfolio-info">
+                        <h3>Travel блог платформа</h3>
+                        <p>Адаптивный сайт с админ-панелью, оптимизация скорости</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img" style="background-image: url('https://placehold.co/600x400/f97316/white?text=Coworking');"></div>
+                    <div class="portfolio-info">
+                        <h3>Коворкинг центр</h3>
+                        <p>Лендинг с онлайн-бронированием, карты, анимации</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title"><span>Отзывы клиентов</span></div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">“Алексей создал нам сайт с нуля за 3 недели. Результат превзошёл ожидания, интерфейс удобный, а главное — конверсии выросли на 30%.”</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="клиент">
+                        <div><strong>Екатерина С.</strong><br>CEO «BrandUp»</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">“Отличная коммуникация и техническое решение. Алексей помог с оптимизацией скорости и исправил ошибки после предыдущих разработчиков.”</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="клиент">
+                        <div><strong>Дмитрий К.</strong><br>Основатель стартапа</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">“Дизайн сайта от Алексея просто вау! Адаптив работает безупречно, спасибо за креативный подход.”</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="клиент">
+                        <div><strong>Анна П.</strong><br>Владелец студии</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title"><span>Свяжитесь со мной</span></div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Давайте обсудим проект</h3>
+                    <p>Есть идея? Напишите, и я свяжусь с вами в ближайшее время. Работаю по всей России и удаленно.</p>
+                    <div class="contact-details">
+                        <p><i class="fas fa-envelope" style="color:#3b82f6;"></i> alex.ivanov@freelance.ru</p>
+                        <p><i class="fas fa-phone-alt" style="color:#3b82f6;"></i> +7 (999) 123-45-67</p>
+                        <p><i class="fas fa-map-marker-alt" style="color:#3b82f6;"></i> Москва / онлайн</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" id="message" placeholder="Расскажите о проекте..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Алексей Иванов — Фриланс веб-разработка. Все права защищены.</p>
+    </div>
+</footer>
+
+<script>
+    // Burger menu toggle
+    const burger = document.getElementById('burgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    // Close menu after clicking a link (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Smooth scroll for all anchor links (already by CSS but ensures)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // update url without jumping
+                history.pushState(null, null, this.getAttribute('href'));
+            }
+        });
+    });
+
+    // Simple form handler (no backend)
+    const form = document.getElementById('feedbackForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message) {
+                alert('Пожалуйста, заполните все поля.');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Введите корректный email.');
+                return;
+            }
+            alert(`Спасибо, ${name}! Ваше сообщение отправлено. Я свяжусь с вами в ближайшее время.`);
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
